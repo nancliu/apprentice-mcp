@@ -247,6 +247,6 @@ apprentice-mcp/
 
 ## 11. 后续里程碑（本设计文档范围之外，仅作记录）
 
-1. MCP server 完成并可用（本设计文档覆盖范围）
-2. 配套 Skill：落地第 3 节的学徒人格设计——教 Agent 如何按 3.6 节选定/切换人设、组织"你教学徒"式教学会话（开场引用记忆→呈现五维人格反馈→复盘）的话术与流程，调用上述工具
+1. MCP server 完成并可用（本设计文档覆盖范围，见 `docs/plan/apprentice-mcp-mvp-plan.md`）
+2. ~~配套 Skill：落地第 3 节的学徒人格设计~~ — **已完成**，见 [`skill/apprentice-teaching/`](../../skill/apprentice-teaching/SKILL.md)：`SKILL.md` 落地 3.6 节的人设选定流程与"回忆开场→五维互动→记录结果→更新 mastery_stage→复盘"的会话流程，`personas.md`/`examples.md` 分别提供人设语气参考和完整示例对话
 3. 视反馈决定是否需要简单的可视化面板（如复习日历、掌握度趋势图）

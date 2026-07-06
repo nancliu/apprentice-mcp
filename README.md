@@ -20,6 +20,20 @@
 
 也可以用 `upsert_persona` 自定义更多人设（比如给自己配一个更挑剔的"资深同行"，或给孩子配一个更年幼的"弟弟妹妹"）。完整的人设设计方法论见 [`docs/design/apprentice-mcp-design.md`](docs/design/apprentice-mcp-design.md)。
 
+## 配套 Skill：让学徒真的"演"起来
+
+`apprentice-mcp` 只提供确定性的存储和调度，学徒该怎么说话、怎么表现出五维人格（立场/情绪/记忆/边界/成长），需要配套的 Agent Skill 来落地。仓库自带 [`skill/apprentice-teaching/`](skill/apprentice-teaching/)，安装本包后可以直接使用：
+
+```bash
+# 复制到个人 Skill 目录（对所有项目生效）
+cp -r node_modules/apprentice-mcp/skill/apprentice-teaching ~/.cursor/skills/
+
+# 或复制到某个项目的 Skill 目录（仅该项目生效）
+cp -r node_modules/apprentice-mcp/skill/apprentice-teaching <your-project>/.cursor/skills/
+```
+
+复制后重启客户端，直接说"我来教教我的学徒 XX"、"考一下贝蒂"之类的话就会自动触发；完整的教学会话流程、人设语气参考、示例对话见 `skill/apprentice-teaching/SKILL.md`。
+
 ## 安装与配置
 
 ### 前置要求
