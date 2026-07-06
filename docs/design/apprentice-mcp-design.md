@@ -249,4 +249,37 @@ apprentice-mcp/
 
 1. MCP server 完成并可用（本设计文档覆盖范围，见 `docs/plan/apprentice-mcp-mvp-plan.md`）
 2. ~~配套 Skill：落地第 3 节的学徒人格设计~~ — **已完成**，见 [`skill/apprentice-teaching/`](../../skill/apprentice-teaching/SKILL.md)：`SKILL.md` 落地 3.6 节的人设选定流程与"回忆开场→五维互动→记录结果→更新 mastery_stage→复盘"的会话流程，`personas.md`/`examples.md` 分别提供人设语气参考和完整示例对话
-3. 视反馈决定是否需要简单的可视化面板（如复习日历、掌握度趋势图）
+3. 可视化面板 — 规划见第 12 节与 `docs/plan/apprentice-mcp-dashboard-plan.md`
+
+## 12. 可视化面板（里程碑 3）
+
+### 12.1 交付形式
+
+新增 `apprentice-mcp dashboard` 子命令：起一个本地 HTTP server 读取同一个 SQLite 文件，自动打开默认浏览器。不做成静态报告导出，是因为面板要能随时反映最新数据；也不做成新的 MCP 工具交给客户端 UI 渲染，是因为图表这种富交互界面用原生网页做更直接，不依赖客户端是否支持 MCP UI 组件。
+
+### 12.2 技术栈
+
+继续使用 TypeScript/Node 单一语言栈，不引入 Python（Streamlit/Gradio 等）——理由：`apprentice-mcp` 的安装体验是 `npx apprentice-mcp` 一行命令零配置，引入 Python 意味着用户还要额外装 Python 环境和依赖，`dashboard` 命令没法再用同一行命令跑通，且多语言栈打包分发更容易出错。
+
+前端用原生 HTML + `<script type="module">` + `Chart.js`（UMD 版本直接由本地 server 转发 `node_modules/chart.js` 里的文件，不依赖 CDN、不需要联网、无构建步骤）。后端用 Node 内置 `http` 模块手写路由，不引入 Express 等框架（当前只需要 3-4 个路由，够用且不增加依赖）。
+
+### 12.3 v1 范围：mastery_stage 分布图
+
+第一版只做**掌握度分布图**（design 文档里提到的"复习日历"等留作后续迭代）：
+
+- 整体分布：全部知识点按 `observe`/`imitate`/`independent`/`mastered` 计数
+- 按 `subject` 分组的分布
+- 按人设（`persona_id`，含"未指定人设"分组）分布的分布
+
+数据来自一次 `items LEFT JOIN personas` 的 `GROUP BY subject, persona_id, mastery_stage` 查询，在应用层聚合成上述三个视图，不新增 MCP 工具（dashboard 进程直接复用 `db/client.ts` 的 `getDb()`，只读查询）。
+
+### 12.4 端口与并发
+
+Server 监听端口 0（操作系统分配空闲端口），避免端口冲突；`schema.ts` 已经开启 `journal_mode = WAL`，SQLite 原生支持多读者，dashboard 进程和 MCP server 进程可以同时读同一个数据库文件而不冲突。
+
+### 12.5 后续可迭代方向（本次不做）
+
+- 复习日历热力图（过去复习活跃度 + 未来到期分布）
+- 正确率趋势折线图
+- 错误模式排行榜
+- 按时间维度筛选
