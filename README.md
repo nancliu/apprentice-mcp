@@ -99,6 +99,16 @@ Node.js 18+。
 
 详细的设计思路（学徒效应方法论、五维人格框架、认知发展阶段与人设的对应关系）见 [`docs/design/apprentice-mcp-design.md`](docs/design/apprentice-mcp-design.md)。
 
+## 可视化面板
+
+查看当前所有知识点的掌握度分布（整体 / 按主题 / 按人设）：
+
+```bash
+npx apprentice-mcp dashboard
+```
+
+会在本地起一个只读的小型 web server 并自动打开浏览器，数据来自同一个 SQLite 文件，随时刷新页面看最新进度。
+
 ## 本地开发
 
 ```bash

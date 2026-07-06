@@ -249,7 +249,7 @@ apprentice-mcp/
 
 1. MCP server 完成并可用（本设计文档覆盖范围，见 `docs/plan/apprentice-mcp-mvp-plan.md`）
 2. ~~配套 Skill：落地第 3 节的学徒人格设计~~ — **已完成**，见 [`skill/apprentice-teaching/`](../../skill/apprentice-teaching/SKILL.md)：`SKILL.md` 落地 3.6 节的人设选定流程与"回忆开场→五维互动→记录结果→更新 mastery_stage→复盘"的会话流程，`personas.md`/`examples.md` 分别提供人设语气参考和完整示例对话
-3. 可视化面板 — 规划见第 12 节与 `docs/plan/apprentice-mcp-dashboard-plan.md`
+3. ~~可视化面板~~ — **已完成**，见第 12 节：`apprentice-mcp dashboard` 子命令启动本地只读 web server，展示 mastery_stage 整体/按主题/按人设分布图
 
 ## 12. 可视化面板（里程碑 3）
 

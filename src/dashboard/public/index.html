@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <title>apprentice-mcp 掌握度面板</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; color: #1f2937; }
+    h1 { font-size: 1.4rem; }
+    .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; margin-top: 2rem; }
+    .chart-card { border: 1px solid #e5e7eb; border-radius: 8px; padding: 1rem; }
+    .chart-card h2 { font-size: 1rem; margin-top: 0; }
+  </style>
+</head>
+<body>
+  <h1>apprentice-mcp 掌握度分布</h1>
+  <p>数据来自本地 SQLite，刷新页面即可看到最新进度。</p>
+  <div class="charts">
+    <div class="chart-card"><h2>整体分布</h2><canvas id="overall-chart"></canvas></div>
+    <div class="chart-card"><h2>按主题分布</h2><canvas id="subject-chart"></canvas></div>
+    <div class="chart-card"><h2>按人设分布</h2><canvas id="persona-chart"></canvas></div>
+  </div>
+  <script src="/vendor/chart.js"></script>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
