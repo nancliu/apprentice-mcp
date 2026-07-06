@@ -3,6 +3,7 @@ import { randomUUID } from 'node:crypto'
 import { z } from 'zod'
 import type { Item } from '../types.js'
 import { rowToItem } from './shared.js'
+import { emptyReviewSchedule } from '../fsrs/scheduler.js'
 
 const masteryStageEnum = z.enum(['observe', 'imitate', 'independent', 'mastered'])
 
@@ -63,8 +64,8 @@ export function addItem(db: Database.Database, input: AddItemInput): Item {
     VALUES (@id, @subject, @topic, @title, @content, @tags, @masteryStage, @personaId, NULL, @createdAt, @updatedAt)
   `)
   const insertSchedule = db.prepare(`
-    INSERT INTO review_schedule (item_id, due_at, stability, difficulty, reps, lapses, state)
-    VALUES (?, ?, 0, 0, 0, 0, 'new')
+    INSERT INTO review_schedule (item_id, due_at, stability, difficulty, reps, lapses, state, last_review, scheduled_days, learning_steps)
+    VALUES (@itemId, @dueAt, @stability, @difficulty, @reps, @lapses, @state, @lastReview, @scheduledDays, @learningSteps)
   `)
 
   const tx = db.transaction(() => {
@@ -80,7 +81,19 @@ export function addItem(db: Database.Database, input: AddItemInput): Item {
       createdAt: now,
       updatedAt: now,
     })
-    insertSchedule.run(id, now)
+    const schedule = emptyReviewSchedule(id, new Date(now))
+    insertSchedule.run({
+      itemId: schedule.itemId,
+      dueAt: schedule.dueAt,
+      stability: schedule.stability,
+      difficulty: schedule.difficulty,
+      reps: schedule.reps,
+      lapses: schedule.lapses,
+      state: schedule.state,
+      lastReview: schedule.lastReview,
+      scheduledDays: schedule.scheduledDays,
+      learningSteps: schedule.learningSteps,
+    })
   })
   tx()
 

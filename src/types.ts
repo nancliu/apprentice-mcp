@@ -42,6 +42,9 @@ export interface ReviewSchedule {
   reps: number
   lapses: number
   state: ReviewState
+  lastReview: string | null
+  scheduledDays: number
+  learningSteps: number
 }
 
 export interface ReviewRecord {

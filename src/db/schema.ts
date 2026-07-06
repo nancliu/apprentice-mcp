@@ -33,13 +33,16 @@ export function initSchema(db: Database.Database): void {
     CREATE INDEX IF NOT EXISTS idx_items_persona ON items(persona_id);
 
     CREATE TABLE IF NOT EXISTS review_schedule (
-      item_id       TEXT PRIMARY KEY REFERENCES items(id) ON DELETE CASCADE,
-      due_at        TEXT NOT NULL,
-      stability     REAL NOT NULL,
-      difficulty    REAL NOT NULL,
-      reps          INTEGER NOT NULL DEFAULT 0,
-      lapses        INTEGER NOT NULL DEFAULT 0,
-      state         TEXT NOT NULL DEFAULT 'new'
+      item_id         TEXT PRIMARY KEY REFERENCES items(id) ON DELETE CASCADE,
+      due_at          TEXT NOT NULL,
+      stability       REAL NOT NULL,
+      difficulty      REAL NOT NULL,
+      reps            INTEGER NOT NULL DEFAULT 0,
+      lapses          INTEGER NOT NULL DEFAULT 0,
+      state           TEXT NOT NULL DEFAULT 'new',
+      last_review     TEXT,
+      scheduled_days  INTEGER NOT NULL DEFAULT 0,
+      learning_steps  INTEGER NOT NULL DEFAULT 0
     );
     CREATE INDEX IF NOT EXISTS idx_review_schedule_due ON review_schedule(due_at);
 
