@@ -3,6 +3,17 @@
   "version": "0.1.0",
   "description": "MCP server for long-term learning tracking via spaced repetition and the cognitive apprenticeship effect",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nancliu/apprentice-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nancliu/apprentice-mcp/issues"
+  },
+  "homepage": "https://github.com/nancliu/apprentice-mcp#readme",
+  "engines": {
+    "node": ">=20"
+  },
   "type": "module",
   "bin": {
     "apprentice-mcp": "./dist/index.js"

@@ -38,7 +38,7 @@ cp -r node_modules/apprentice-mcp/skill/apprentice-teaching <your-project>/.curs
 
 ### 前置要求
 
-Node.js 18+。
+Node.js 20+（`dashboard` 子命令依赖 `open@11`，要求 Node ≥ 20）。
 
 ### Claude Desktop
 

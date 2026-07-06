@@ -10,7 +10,7 @@
 
 - 不内置 LLM 调用，不管理任何模型 API Key。出题、判断答案对错/掌握程度等"模糊判断"由调用它的 Agent（用户已有的 AI 客户端模型）完成；`apprentice-mcp` 只负责**确定性的存储、调度算法与统计**。
 - 不绑定某个具体学科。知识点/技能条目的 `subject`/`topic`/`tags` 均为自由文本，可用于编程、语言、考试、专业领域等任意场景。
-- 本阶段不做教学方法论的 Skill（如何组织一堂"学徒式"辅导课）——先把 MCP 工具层做稳，Skill 作为下一阶段的独立交付物。
+- 教学方法论的落地由配套 Skill（[`skill/apprentice-teaching/`](../../skill/apprentice-teaching/SKILL.md)）承担，MCP 工具层只负责确定性的存储与调度。
 
 ## 2. 方法论如何映射为系统能力
 
