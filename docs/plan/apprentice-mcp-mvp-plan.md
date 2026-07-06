@@ -1516,9 +1516,16 @@ git commit -m "docs: add README with setup instructions and tool reference"
 
 ---
 
-## Task 10（可选/后置）：MCP client 集成测试
+## Task 10（可选/后置，已完成）：MCP client 集成测试
 
-设计文档第 9 节标注为"后续可加"，不阻塞 MVP 发布。若要做：新增 `tests/integration.test.ts`，用 `@modelcontextprotocol/sdk` 提供的 client + `StdioClientTransport` 拉起 `dist/index.js` 子进程，断言 `tools/list` 返回全部 13 个工具名，并对 `add_item`→`get_due_reviews`→`record_review` 走一遍完整流程。
+设计文档第 9 节标注为"后续可加"，不阻塞 MVP 发布。已实现于 `tests/integration.test.ts`：用 `@modelcontextprotocol/sdk` 提供的 `Client` + `StdioClientTransport`，通过 `tsx` 直接跑 `src/index.ts`（无需先 `npm run build`）拉起真实子进程，覆盖：
+- `tools/list` 返回全部 13 个工具名；
+- `list_personas` 内置三人设校验；
+- `add_item`→`get_due_reviews`→`record_review`→`get_progress_summary`→`update_item`→`delete_item` 全流程；
+- `record_error`/`get_error_patterns` 聚合；
+- 通过真实工具调用验证内置人设保护逻辑会返回 `isError: true`（而不是让 RPC 调用直接抛错）。
+
+数据库用 `APPRENTICE_MCP_DB_PATH=:memory:` 隔离，不产生磁盘文件。
 
 ---
 
