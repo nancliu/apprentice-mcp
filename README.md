@@ -38,7 +38,9 @@ cp -r node_modules/apprentice-mcp/skill/apprentice-teaching <your-project>/.curs
 
 ### 前置要求
 
-Node.js 20+（`dashboard` 子命令依赖 `open@11`，要求 Node ≥ 20）。
+Node.js **20 / 22 / 24**（最低 20；`dashboard` 子命令依赖 `open@11`）。**推荐 Node 22 LTS**——仓库根目录有 `.nvmrc`，贡献者可用 `nvm use` / `fnm use` 对齐。
+
+通过 `npx apprentice-mcp` 使用时，native 依赖会在**你当前的 Node 版本**下自动安装，无需手动编译。Node 版本详情与常见问题见下文 [Node 版本与 troubleshooting](#node-版本与-troubleshooting)。
 
 ### Claude Desktop
 
@@ -109,9 +111,94 @@ npx apprentice-mcp dashboard
 
 会在本地起一个只读的小型 web server 并自动打开浏览器，数据来自同一个 SQLite 文件，随时刷新页面看最新进度。
 
+## Node 版本与 troubleshooting
+
+### 官方支持范围
+
+| Node 版本 | 状态 |
+|---|---|
+| **20 LTS** | 支持（CI 测试） |
+| **22 LTS** | **推荐**（`.nvmrc` 默认值，CI 测试） |
+| **24 Current** | 支持（CI 测试） |
+| 18 及以下 | 不支持 |
+
+`package.json` 中 `engines.node` 为 `>=20`。日常用户通过 `npx` 安装时，npm 会按**运行时 Node 版本**拉取 `better-sqlite3` 的预编译二进制，一般开箱即用。
+
+### 核心原则
+
+`better-sqlite3` 是原生 C++ 模块，`.node` 文件必须与**运行时的 Node 大版本 ABI** 一致。因此：
+
+- **`npm install` 与 `node dist/index.js` / MCP 启动应使用同一个 Node 大版本**
+- 切换 Node 大版本（如 22 → 24）后，需要重装或 rebuild native 依赖
+
+### 常见错误：`NODE_MODULE_VERSION` 不匹配
+
+启动 MCP 或跑测试时出现类似报错：
+
+```text
+Error: The module '.../better_sqlite3.node' was compiled against a different Node.js version
+using NODE_MODULE_VERSION 127. This version of Node.js requires NODE_MODULE_VERSION 137.
+```
+
+说明 `better-sqlite3` 是在旧 Node 版本下安装的，按以下步骤修复：
+
+```bash
+# 克隆仓库本地开发时
+npm rebuild better-sqlite3
+
+# 若仍失败，彻底重装（Windows 上若报 EPERM/EBUSY，先关闭 Cursor 里占用的 MCP 进程）
+rm -rf node_modules
+npm install
+```
+
+Windows PowerShell 等价命令：
+
+```powershell
+Remove-Item -Recurse -Force node_modules
+npm install
+```
+
+### Windows 上 prebuild 下载失败
+
+若 `npm install` 时 `better-sqlite3` 无法下载预编译包，会 fallback 到 `node-gyp` 本地编译，需要：
+
+- [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/)（勾选「使用 C++ 的桌面开发」）
+- 或改用 WSL / Linux 环境开发
+
+### MCP 配置建议
+
+**普通用户**（推荐，自动适配本机 Node）：
+
+```json
+{
+  "mcpServers": {
+    "apprentice-mcp": {
+      "command": "npx",
+      "args": ["-y", "apprentice-mcp"]
+    }
+  }
+}
+```
+
+**本地开发**（指向仓库编译产物）：
+
+```json
+{
+  "mcpServers": {
+    "apprentice-mcp": {
+      "command": "node",
+      "args": ["<你的仓库路径>/dist/index.js"]
+    }
+  }
+}
+```
+
+本地开发时修改源码后需先 `npm run build`；切换 Node 大版本后需 `npm rebuild better-sqlite3` 或重装 `node_modules`。
+
 ## 本地开发
 
 ```bash
+nvm use          # 或 fnm use — 对齐 .nvmrc（Node 22）
 npm install
 npm run dev      # 用 tsx 直接运行 src/index.ts
 npm test         # 跑单元测试（vitest + 内存 SQLite）
